@@ -31,6 +31,18 @@ cmake --build --preset Release
 - [cmake/common_flags.cmake](../cmake/common_flags.cmake) 集中定义各构建类型的 `DEBUG` 和 `NDEBUG`。
 - [scripts/build.ps1](../scripts/build.ps1) 执行 Debug 配置和构建。
 
+## PowerShell 任务菜单
+
+在工程根目录运行 [scripts/tasks.ps1](../scripts/tasks.ps1)，输入编号执行一个任务，直接回车退出。Orca 的项目快捷命令也可以填写 `.\scripts\tasks.ps1`。
+
+~~~powershell
+.\scripts\tasks.ps1
+.\scripts\tasks.ps1 -Task 'CMake: Build Debug'
+.\scripts\tasks.ps1 -Task 'OpenOCD: Flash Debug' -DryRun
+~~~
+
+菜单按 [.vscode/tasks.json](../.vscode/tasks.json) 中的顺序生成。`-Task` 按完整名称选择任务，`-DryRun` 只预览依赖顺序、工作目录和命令。脚本支持当前工程的 `process` 任务，按 `dependsOn` 顺序串行执行，展开 `${workspaceFolder}`，任一步失败即停止。执行烧录任务前请核对[板卡配置](#选择板卡)和[烧录要求](debug.md)。
+
 ## 选择板卡
 
 [board/CMakeLists.txt](../board/CMakeLists.txt) 通过缓存变量 `PROJECT_BOARD` 选择板卡，并向上层提供 `project_board`。新建构建目录时默认选择 `gd32h757_eval`。Debug 和 Release 各自保留最近配置的板卡。切换 Debug 到产品板示例及切回默认板的命令如下。
