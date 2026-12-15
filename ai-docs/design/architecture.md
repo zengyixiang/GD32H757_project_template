@@ -17,7 +17,7 @@
 | [linker/](../../linker/) | 片内 Flash 和 RAM 的链接布局 |
 | [config/](../../config/) | 通用配置、FreeRTOS 和中间件配置、固件版本 |
 | [cmake/](../../cmake/)、[scripts/](../../scripts/)、[tools/](../../tools/) | 交叉编译工具链、构建及调试脚本、资源转换工具 |
-| [assets/](../../assets/)、[doc/](../) | 原始 UI、Web、媒体资源及项目文档。生成的资源代码由相应功能接入构建 |
+| [assets/](../../assets/)、[ai-docs/](../) | 原始 UI、Web、媒体资源及项目文档。生成的资源代码由相应功能接入构建 |
 
 主要链接依赖由各目录的 `CMakeLists.txt` 声明。
 

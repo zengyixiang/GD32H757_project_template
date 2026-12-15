@@ -6,7 +6,7 @@
 
 - 应用入口和任务放在 `app/`，业务放在 `services/`，可复用的自研组件放在 `components/`。板级引脚、时钟、外设实例和硬件版本映射归属 `board/<board>/`，通用外设封装归属 `bsp/`，厂商驱动和 CMSIS 归属 `drivers/`。
 - 启动代码放在 `startup/`，链接脚本放在 `linker/`，工程配置头文件放在 `config/`。第三方中间件和移植层放在 `middleware/`。第三方源码仅在明确的移植或集成修复中修改，并按通用规范更新[依赖变更记录](../maintenance/dependency-changes.md)。
-- 原始 UI、Web 和媒体资源放在 `assets/`，辅助脚本放在 `scripts/` 和 `tools/`，设计和使用说明放在 `doc/`。目录分工和实际依赖见[架构](../design/architecture.md)。
+- 原始 UI、Web 和媒体资源放在 `assets/`，辅助脚本放在 `scripts/` 和 `tools/`，设计和使用说明放在 `ai-docs/`。目录分工和实际依赖见[架构](../design/architecture.md)。
 - 依赖单向向下。应用可经服务层使用板级接口、公共组件和中间件，BSP 使用底层驱动。具体层级可直接依赖自身所需的下层接口。涉及板级映射或公共接口时，检查两个板卡目录并按影响同步。
 - 工程使用 C11 和 CMake，C 和 CMake 使用 4 空格缩进。C API 使用小写加下划线命名，如 `board_init()`。结构体 typedef 使用 `_t` 后缀，宏采用大写并体现单位或用途，如 `APP_START_TASK_STACK_WORDS`。头文件保护宏使用简单的大写文件名，如 `BOARD_UART_H`。
 - 按 [.gitattributes](../../.gitattributes) 保持源码和 Markdown 为 LF，PowerShell 脚本为 CRLF。保留已有用户改动，编辑范围限于任务涉及的层级。
